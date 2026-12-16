@@ -363,7 +363,7 @@ components:
       properties:
         DeleteOnVmDeletion:
           default: true
-          description: If set to true, the volume is deleted when terminating the VM. If false, the volume is not deleted when terminating the VM.
+          description: If true, the volume is deleted when terminating the VM. If false, the volume is not deleted when terminating the VM.
           type: boolean
         Iops:
           description: The number of I/O operations per second (IOPS). This parameter must be specified only if you create an `io1` volume. The maximum number of IOPS allowed for `io1` volumes is `13000` with a maximum performance ratio of 300 IOPS per gibibyte.
@@ -388,7 +388,7 @@ components:
       description: Information about the BSU volume.
       properties:
         DeleteOnVmDeletion:
-          description: If set to true, the volume is deleted when terminating the VM. If set to false, the volume is not deleted when terminating the VM.
+          description: If true, the volume is deleted when terminating the VM. If false, the volume is not deleted when terminating the VM.
           type: boolean
         VolumeId:
           description: The ID of the volume.
@@ -1047,7 +1047,7 @@ components:
           description: '**(required when copying an OMI)** The name of the source Region (always the same as the Region of your account).'
           type: string
         TpmMandatory:
-          description: By default or if set to false, a virtual Trusted Platform Module (vTPM) is not mandatory on VMs created from this OMI. If true, VMs created from this OMI must have a vTPM enabled.
+          description: By default or if false, a virtual Trusted Platform Module (vTPM) is not mandatory on VMs created from this OMI. If true, VMs created from this OMI must have a vTPM enabled.
           type: boolean
         VmId:
           description: '**(required when creating from a VM)** The ID of the VM from which you want to create the OMI.'
@@ -1220,7 +1220,7 @@ components:
           description: 'The type of load balancer: `internet-facing` or `internal`. Use this parameter only for load balancers in a Net.'
           type: string
         PublicIp:
-          description: (internet-facing only) The public IP you want to associate with the load balancer. If not specified, a public IP owned by 3DS OUTSCALE is associated.
+          description: "(internet-facing only) The public IP you want to associate with the load balancer. If not specified, a public IP owned by 3DS\_OUTSCALE is associated."
           type: string
         SecurityGroups:
           description: (Net only) One or more IDs of security groups you want to assign to the load balancer. If not specified, the default security group of the Net is assigned to the load balancer.
@@ -1485,7 +1485,7 @@ components:
           pattern: ^orn:ows:(iam|idauth):\S*:\d{12}:policy/\S+$
           type: string
         SetAsDefault:
-          description: If set to true, the new policy version is set as the default version and becomes the operative one.
+          description: If true, the new policy version is set as the default version and becomes the operative one.
           type: boolean
       required:
       - Document
@@ -2099,7 +2099,7 @@ components:
           $ref: '#/components/schemas/Placement'
           description: Information about the placement of the VM.
         PrivateIps:
-          description: One or more private IPs of the VM. These IPs must be within the IP range of the Subnet that you specify with the `SubnetId` parameter. However, they cannot be one of the first four IPs (ending in `.0`, `.1`, `.2`, `.3`) or the last IP (ending in `.255`) of the Subnet, as these are reserved by 3DS OUTSCALE. For more information, see [About Nets](https://docs.outscale.com/en/userguide/About-Nets.html).
+          description: "One or more private IPs of the VM. These IPs must be within the IP range of the Subnet that you specify with the `SubnetId` parameter. However, they cannot be one of the first four IPs (ending in `.0`, `.1`, `.2`, `.3`) or the last IP (ending in `.255`) of the Subnet, as these are reserved by 3DS\_OUTSCALE. For more information, see [About Nets](https://docs.outscale.com/en/userguide/About-Nets.html)."
           items:
             type: string
           type: array
@@ -3683,7 +3683,7 @@ components:
       description: One or more filters.
       properties:
         CurrentCatalogOnly:
-          description: By default or if set to true, only returns the current catalog. If false, returns the current catalog and past catalogs.
+          description: By default or if true, only returns the current catalog. If false, returns the current catalog and past catalogs.
           type: boolean
         FromDate:
           description: The beginning of the time period, in ISO 8601 date format (for example, `2020-06-14`). This date cannot be older than 3 years. You must specify the parameters `FromDate` and `ToDate` together.
@@ -4828,7 +4828,7 @@ components:
             type: string
           type: array
         EffectiveSnapshotModes:
-          description: The snapshot mode in effect (`crash-consistent` \| `application-consistent` \| `Not Applicable`). `Not Applicable` is returned for unavailable snapshots (`in-queue`, `pending`, or `error` states).
+          description: The snapshot mode in effect (`crash-consistent` \| `application-consistent` \| `not-applicable`). `not-applicable` is returned for unavailable snapshots (`in-queue`, `pending`, or `error` states).
           items:
             type: string
           type: array
@@ -6272,7 +6272,7 @@ components:
           description: The ID of the NIC.
           type: string
         PrivateIps:
-          description: The secondary private IP or IPs you want to assign to the NIC within the IP range of the Subnet. They cannot be one of the first four IPs (ending in `.0`, `.1`, `.2`, `.3`) or the last IP (ending in `.255`) of the Subnet, as these are reserved by 3DS OUTSCALE. For more information, see [About Nets](https://docs.outscale.com/en/userguide/About-Nets.html).
+          description: "The secondary private IP or IPs you want to assign to the NIC within the IP range of the Subnet. They cannot be one of the first four IPs (ending in `.0`, `.1`, `.2`, `.3`) or the last IP (ending in `.255`) of the Subnet, as these are reserved by 3DS\_OUTSCALE. For more information, see [About Nets](https://docs.outscale.com/en/userguide/About-Nets.html)."
           items:
             type: string
           type: array
@@ -7393,7 +7393,7 @@ components:
           description: If true, the IP is the primary private IP of the NIC.
           type: boolean
         PrivateIp:
-          description: A private IP for the NIC. This IP must be within the IP range of the Subnet that you specify with the `SubnetId` parameter. However, it cannot be one of the first four IPs (ending in `.0`, `.1`, `.2`, `.3`) or the last IP (ending in `.255`) of the Subnet, as these are reserved by 3DS OUTSCALE. For more information, see [About Nets](https://docs.outscale.com/en/userguide/About-Nets.html).
+          description: "A private IP for the NIC. This IP must be within the IP range of the Subnet that you specify with the `SubnetId` parameter. However, it cannot be one of the first four IPs (ending in `.0`, `.1`, `.2`, `.3`) or the last IP (ending in `.255`) of the Subnet, as these are reserved by 3DS\_OUTSCALE. For more information, see [About Nets](https://docs.outscale.com/en/userguide/About-Nets.html)."
           type: string
       type: object
     PrivateIpLightForVm:
@@ -8674,7 +8674,7 @@ components:
       description: One or more filters.
       properties:
         OnlyLinked:
-          description: If set to true, lists only the policies attached to a user.
+          description: If true, lists only the policies attached to a user.
           type: boolean
         PathPrefix:
           description: The path prefix you can use to filter the results. If not specified, it is set to a slash (`/`).
@@ -10326,7 +10326,7 @@ components:
           description: The description of the snapshot.
           type: string
         EffectiveSnapshotMode:
-          description: The snapshot mode in effect (`crash-consistent` \| `application-consistent` \| `Not Applicable`). `Not Applicable` is returned for unavailable snapshots (`in-queue`, `pending`, or `error` states).
+          description: The snapshot mode in effect (`crash-consistent` \| `application-consistent` \| `not-applicable`). `not-applicable` is returned for unavailable snapshots (`in-queue`, `pending`, or `error` states).
           type: string
         PermissionsToCreateVolume:
           $ref: '#/components/schemas/PermissionsOnResource'
@@ -10921,7 +10921,7 @@ components:
           description: If true, checks whether you have the required permissions to perform the action.
           type: boolean
         MaxAccessKeyExpirationSeconds:
-          description: The maximum possible lifetime for your access keys, in seconds (between `0` and `3153600000`, both included). If set to `O`, your access keys can have unlimited lifetimes, but a trusted session cannot be activated. Otherwise, all your access keys must have an expiration date. This value must be greater than the remaining lifetime of each access key of your account.
+          description: The maximum possible lifetime for your access keys, in seconds (between `0` and `3153600000`, both included). If set to `0`, your access keys can have unlimited lifetimes, but a trusted session cannot be activated. Otherwise, all your access keys must have an expiration date. This value must be greater than the remaining lifetime of each access key of your account.
           format: int64
           type: integer
         RequireTrustedEnv:
@@ -11049,6 +11049,7 @@ components:
           description: The maximum transmission unit (MTU) of the DirectLink interface, in bytes.
           enum:
           - 1500
+          - 9000
           type: integer
       required:
       - DirectLinkInterfaceId
@@ -11178,7 +11179,7 @@ components:
             type: string
           type: array
         PublicIp:
-          description: (internet-facing only) The public IP you want to associate with the load balancer. The former public IP of the load balancer is then disassociated. If you specify an empty string and the former public IP belonged to you, it is disassociated and replaced by a public IP owned by 3DS OUTSCALE.
+          description: "(internet-facing only) The public IP you want to associate with the load balancer. The former public IP of the load balancer is then disassociated. If you specify an empty string and the former public IP belonged to you, it is disassociated and replaced by a public IP owned by 3DS\_OUTSCALE."
           type: string
         SecuredCookies:
           description: If true, secure cookies are enabled for the load balancer.
@@ -12504,11 +12505,11 @@ info:
     url: https://opensource.org/licenses/BSD-3-Clause
   termsOfService: https://en.outscale.com/terms-of-service/
   title: 3DS OUTSCALE API
-  version: 1.43.2
+  version: 1.43.3
   x-osc-api-osc-billing: 1.39.0
   x-osc-api-osc-cloud-region: 1.37.0
   x-osc-api-osc-cloud-vision: 1.37.0
-  x-osc-api-osc-core-iaas: 1.41.0
+  x-osc-api-osc-core-iaas: 1.41.1
   x-osc-api-osc-iam: 1.37.10
   x-osc-api-type: external
 openapi: 3.0.0
@@ -13445,14 +13446,7 @@ paths:
       - InternetService
   /CreateKeypair:
     post:
-      description: |-
-        Creates a keypair to use with your virtual machines (VMs).<br />
-        You can use this method in two different ways:
-        * **Creating a keypair**: In that case, 3DS OUTSCALE creates a 2048-bit RSA keypair, stores its public key in your OUTSCALE account, and returns its private key in the response of the call so that you can save it in a file.<br />
-        When you save the returned private key, make sure you replace the `\n` escape sequences with real line breaks.
-        * **Importing a keypair created locally**: If you already have a keypair that you have created locally with a third-party tool, you can import its public key in your account. The following types of key can be imported: RSA (2048 bits or preferably 4096 bits), Ed25519, and ECDSA (256 bits, 384 bits, or 521 bits). The following formats can be used: PEM, PKCS8, RFC4716, and OpenSSH.
-
-        For more information, see [About Keypairs](https://docs.outscale.com/en/userguide/About-Keypairs.html).
+      description: "Creates a keypair to use with your virtual machines (VMs).<br />\nYou can use this method in two different ways:\n* **Creating a keypair**: In that case, 3DS\_OUTSCALE creates a 2048-bit RSA keypair, stores its public key in your OUTSCALE account, and returns its private key in the response of the call so that you can save it in a file.<br />\nWhen you save the returned private key, make sure you replace the `\\n` escape sequences with real line breaks.\n* **Importing a keypair created locally**: If you already have a keypair that you have created locally with a third-party tool, you can import its public key in your account. The following types of key can be imported: RSA (2048 bits or preferably 4096 bits), Ed25519, and ECDSA (256 bits, 384 bits, or 521 bits). The following formats can be used: PEM, PKCS8, RFC4716, and OpenSSH.\n\nFor more information, see [About Keypairs](https://docs.outscale.com/en/userguide/About-Keypairs.html)."
       operationId: CreateKeypair
       requestBody:
         content:
@@ -14920,18 +14914,7 @@ paths:
       - ServerCertificate
   /CreateSnapshot:
     post:
-      description: |-
-        Creates a snapshot. Snapshots are point-in-time images of a volume that you can use to back up your data or to create replicas of this volume.<br />
-        You can use this method in three different ways:
-        * **Creating from a volume**: You create a snapshot from one of your volumes.<br />
-        * **Copying a snapshot**: You copy an existing snapshot. The source snapshot can be one of your own snapshots, or a snapshot owned by another OUTSCALE account that has granted you permission via the [UpdateSnapshot](#updatesnapshot) method.<br />
-        * **Importing from a bucket**: You import a snapshot located in an OUTSCALE Object Storage (OOS) bucket. First, the owner of the source snapshot must export it to a bucket by using the [CreateSnapshotExportTask](#createsnapshotexporttask) method. Then, they must grant you permission to read the snapshot via a pre-signed URL. For more information, see [Creating a Pre-Signed URL](https://docs.outscale.com/en/userguide/Creating-a-Pre-Signed-URL.html).
-
-        **[NOTE]**<br />
-        * By default, all new snapshots are created in `application-consistent` mode.
-        * In case of excessive use of the snapshot creation feature on the same volume over a short period of time, 3DS OUTSCALE reserves the right to temporarily block the feature.
-
-        For more information, see [About Snapshots](https://docs.outscale.com/en/userguide/About-Snapshots.html).
+      description: "Creates a snapshot. Snapshots are point-in-time images of a volume that you can use to back up your data or to create replicas of this volume.<br />\nYou can use this method in three different ways:\n* **Creating from a volume**: You create a snapshot from one of your volumes.<br />\n* **Copying a snapshot**: You copy an existing snapshot. The source snapshot can be one of your own snapshots, or a snapshot owned by another OUTSCALE account that has granted you permission via the [UpdateSnapshot](#updatesnapshot) method.<br />\n* **Importing from a bucket**: You import a snapshot located in an OUTSCALE Object Storage (OOS) bucket. First, the owner of the source snapshot must export it to a bucket by using the [CreateSnapshotExportTask](#createsnapshotexporttask) method. Then, they must grant you permission to read the snapshot via a pre-signed URL. For more information, see [Creating a Pre-Signed URL](https://docs.outscale.com/en/userguide/Creating-a-Pre-Signed-URL.html).\n\n**[NOTE]**<br />\n* By default, all new snapshots are created in `application-consistent` mode.\n* In case of excessive use of the snapshot creation feature on the same volume over a short period of time, 3DS\_OUTSCALE reserves the right to temporarily block the feature.\n\nFor more information, see [About Snapshots](https://docs.outscale.com/en/userguide/About-Snapshots.html)."
       operationId: CreateSnapshot
       requestBody:
         content:
@@ -16441,9 +16424,7 @@ paths:
       - InternetService
   /DeleteKeypair:
     post:
-      description: |-
-        Deletes the specified keypair.<br />
-        This action deletes the public key stored by 3DS OUTSCALE, thus deleting the keypair.
+      description: "Deletes the specified keypair.<br />\nThis action deletes the public key stored by 3DS\_OUTSCALE, thus deleting the keypair."
       operationId: DeleteKeypair
       requestBody:
         content:
